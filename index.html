@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+ <!DOCTYPE html>
 <html lang="en" dir="ltr">
 <head>
     <meta charset="UTF-8">
@@ -9,6 +9,29 @@
     
     <!-- PWA Manifest -->
     <link rel="manifest" href="manifest.json">
+    
+    <!-- 苹果设备 PWA 图标配置 -->
+    <!-- 指定尺寸的苹果图标 -->
+    <link rel="apple-touch-icon" sizes="180x180" href="images/icons/apple-touch-icon-180x180.png">
+    <link rel="apple-touch-icon" sizes="167x167" href="images/icons/icon-192x192.png">
+    <link rel="apple-touch-icon" sizes="152x152" href="images/icons/icon-192x192.png">
+    <link rel="apple-touch-icon" sizes="120x120" href="images/icons/icon-192x192.png">
+    <link rel="apple-touch-icon" sizes="76x76" href="images/icons/icon-144.png">
+    
+    <!-- iOS 状态栏和PWA配置 -->
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="NūrON Garage Pro">
+    <meta name="format-detection" content="telephone=no">
+    <meta name="mobile-web-app-capable" content="yes">
+    
+    <!-- 启动画面（可选，可后续添加） -->
+    <!-- <link rel="apple-touch-startup-image" href="images/icons/apple-launch.png"> -->
+    
+    <!-- 微软磁贴配置 -->
+    <meta name="msapplication-TileColor" content="#1a5d1a">
+    <meta name="msapplication-TileImage" content="images/icons/icon-144.png">
+    <meta name="msapplication-config" content="browserconfig.xml">
     
     <!-- Stylesheets -->
     <link rel="stylesheet" href="css/main.css">
@@ -22,7 +45,8 @@
     
     <!-- Icons -->
     <link rel="icon" href="images/icons/favicon.ico" type="image/x-icon">
-    <link rel="apple-touch-icon" href="images/icons/icon-192.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="images/icons/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="images/icons/favicon-16x16.png">
     
     <!-- Font Awesome -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
@@ -239,6 +263,119 @@
     <script src="js/fix.js"></script>
     
     <script src="js/app.js"></script>
+    
+    <!-- PWA安装检测 -->
+    <script>
+        // 检测是否在iOS设备上
+        const isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent) && !window.MSStream;
+        
+        // 检测是否在Safari中
+        const isSafari = /^((?!chrome|android).)*safari/i.test(navigator.userAgent);
+        
+        // 检测是否支持PWA安装
+        let deferredPrompt;
+        
+        window.addEventListener('beforeinstallprompt', (e) => {
+            // 防止Chrome等浏览器显示默认安装提示
+            e.preventDefault();
+            // 保存事件以便稍后使用
+            deferredPrompt = e;
+            // 显示自定义安装提示
+            showInstallPrompt();
+        });
+        
+        function showInstallPrompt() {
+            const prompt = document.getElementById('installPrompt');
+            if (prompt) {
+                prompt.style.display = 'block';
+                
+                document.getElementById('installApp').addEventListener('click', async () => {
+                    prompt.style.display = 'none';
+                    if (deferredPrompt) {
+                        deferredPrompt.prompt();
+                        const { outcome } = await deferredPrompt.userChoice;
+                        console.log(`User response to the install prompt: ${outcome}`);
+                        deferredPrompt = null;
+                    }
+                });
+                
+                document.getElementById('cancelInstall').addEventListener('click', () => {
+                    prompt.style.display = 'none';
+                });
+            }
+        }
+        
+        // 针对iOS Safari的特殊处理
+        if (isIOS && isSafari) {
+            document.addEventListener('DOMContentLoaded', function() {
+                // 显示iOS安装指南
+                setTimeout(() => {
+                    const isStandalone = window.navigator.standalone;
+                    const isInWebApp = window.matchMedia('(display-mode: standalone)').matches;
+                    
+                    if (!isStandalone && !isInWebApp) {
+                        // 显示iOS特定安装提示
+                        const iosPrompt = document.createElement('div');
+                        iosPrompt.innerHTML = `
+                            <div style="
+                                position: fixed;
+                                bottom: 0;
+                                left: 0;
+                                right: 0;
+                                background: linear-gradient(135deg, #1a5d1a, #27ae60);
+                                color: white;
+                                padding: 15px;
+                                text-align: center;
+                                z-index: 10000;
+                                box-shadow: 0 -2px 10px rgba(0,0,0,0.2);
+                                border-top-left-radius: 15px;
+                                border-top-right-radius: 15px;
+                            ">
+                                <div style="margin-bottom: 10px;">
+                                    <strong>添加到主屏幕使用</strong>
+                                </div>
+                                <div style="font-size: 14px; margin-bottom: 10px;">
+                                    点击 <i class="fas fa-share" style="margin: 0 5px;"></i> 然后选择"添加到主屏幕"
+                                </div>
+                                <button onclick="this.parentNode.parentNode.remove()" style="
+                                    background: rgba(255,255,255,0.2);
+                                    border: 1px solid white;
+                                    color: white;
+                                    padding: 5px 15px;
+                                    border-radius: 20px;
+                                    font-size: 14px;
+                                    cursor: pointer;
+                                ">知道了</button>
+                            </div>
+                        `;
+                        document.body.appendChild(iosPrompt);
+                        
+                        // 10秒后自动隐藏
+                        setTimeout(() => {
+                            if (iosPrompt.parentNode) {
+                                iosPrompt.style.transition = 'transform 0.3s ease';
+                                iosPrompt.style.transform = 'translateY(100%)';
+                                setTimeout(() => {
+                                    if (iosPrompt.parentNode) {
+                                        iosPrompt.remove();
+                                    }
+                                }, 300);
+                            }
+                        }, 10000);
+                    }
+                }, 3000);
+            });
+        }
+        
+        // 检测是否已在独立模式运行
+        window.addEventListener('load', function() {
+            if (window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone) {
+                document.body.classList.add('standalone');
+                const prompt = document.getElementById('installPrompt');
+                if (prompt) prompt.style.display = 'none';
+            }
+        });
+    </script>
     
     <!-- 修复脚本 - 已移除dashboard按钮相关修复 -->
     <script>
@@ -562,16 +699,31 @@
                 initLanguage();
                 console.log('语言系统初始化完成');
             }
+            
+            // 注册Service Worker
+            if ('serviceWorker' in navigator) {
+                window.addEventListener('load', function() {
+                    // 使用更明确的路径
+                    navigator.serviceWorker.register('/service-worker.js')
+                        .then(reg => {
+                            console.log('Service Worker 注册成功:', reg.scope);
+                            
+                            // 检查更新
+                            reg.addEventListener('updatefound', () => {
+                                const newWorker = reg.installing;
+                                console.log('发现Service Worker更新:', newWorker.state);
+                            });
+                        })
+                        .catch(err => {
+                            console.log('Service Worker 注册失败:', err);
+                            // 尝试相对路径
+                            navigator.serviceWorker.register('service-worker.js')
+                                .then(reg => console.log('Service Worker 注册成功 (相对路径):', reg.scope))
+                                .catch(err2 => console.log('Service Worker 注册失败 (相对路径):', err2));
+                        });
+                });
+            }
         });
-        
-        // Service Worker Registration
-        if ('serviceWorker' in navigator) {
-            window.addEventListener('load', function() {
-                navigator.serviceWorker.register('service-worker.js')
-                    .then(reg => console.log('Service Worker registered'))
-                    .catch(err => console.log('Service Worker registration failed:', err));
-            });
-        }
         
         // Check if app is running in standalone mode
         if (window.matchMedia('(display-mode: standalone)').matches) {
