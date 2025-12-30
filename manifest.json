@@ -1,0 +1,109 @@
+{
+  "name": "NūrON Garage Pro",
+  "short_name": "NūrON",
+  "description": "中东地区新能源维修厂一体化链上工作平台 - 零库存创业 + 链上信用 + 无感支付 + 收益透明",
+  "theme_color": "#1a5d1a",
+  "background_color": "#ffffff",
+  "display": "standalone",
+  "orientation": "any",
+  "scope": "/",
+  "start_url": "/index.html",
+  "lang": "en",
+  "dir": "auto",
+  
+  "icons": [
+    {
+      "src": "images/icons/icon-72.png",
+      "sizes": "72x72",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "images/icons/icon-96.png",
+      "sizes": "96x96",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "images/icons/icon-128.png",
+      "sizes": "128x128",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "images/icons/icon-144.png",
+      "sizes": "144x144",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "images/icons/icon-152.png",
+      "sizes": "152x152",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "images/icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "images/icons/icon-384.png",
+      "sizes": "384x384",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "images/icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ],
+  
+  "screenshots": [
+    {
+      "src": "images/branding/screenshot1.png",
+      "sizes": "1280x720",
+      "type": "image/png",
+      "label": "仪表板界面"
+    },
+    {
+      "src": "images/branding/screenshot2.png",
+      "sizes": "1280x720",
+      "type": "image/png",
+      "label": "工单管理"
+    }
+  ],
+  
+  "categories": ["business", "productivity", "finance"],
+  
+  "shortcuts": [
+    {
+      "name": "新建工单",
+      "short_name": "新工单",
+      "description": "创建新的维修工单",
+      "url": "/index.html?action=newOrder",
+      "icons": [{ "src": "images/icons/shortcut-order.png", "sizes": "96x96" }]
+    },
+    {
+      "name": "查看收益",
+      "short_name": "收益",
+      "description": "查看今日收益和分账",
+      "url": "/index.html?action=earnings",
+      "icons": [{ "src": "images/icons/shortcut-earnings.png", "sizes": "96x96" }]
+    }
+  ],
+  
+  "related_applications": [],
+  
+  "prefer_related_applications": false,
+  
+  "protocol_handlers": [
+    {
+      "protocol": "nuron",
+      "url": "/index.html?url=%s"
+    }
+  ]
+}

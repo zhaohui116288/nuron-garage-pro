@@ -1,0 +1,279 @@
+/* NūrON Garage Pro - RTL CSS */
+/* 阿拉伯语从右到左布局支持 */
+
+/* RTL基础样式 */
+[dir="rtl"] {
+    text-align: right;
+    font-family: 'Cairo', 'Poppins', sans-serif;
+}
+
+/* RTL布局调整 */
+[dir="rtl"] .app-header {
+    flex-direction: row-reverse;
+}
+
+[dir="rtl"] .logo-container {
+    flex-direction: row-reverse;
+}
+
+[dir="rtl"] .user-info {
+    flex-direction: row-reverse;
+}
+
+[dir="rtl"] .user-details {
+    text-align: right;
+}
+
+[dir="rtl"] .main-nav {
+    flex-direction: row-reverse;
+}
+
+[dir="rtl"] .nav-btn {
+    flex-direction: row-reverse;
+}
+
+[dir="rtl"] .badge {
+    margin-left: 0;
+    margin-right: var(--spacing-xs);
+}
+
+[dir="rtl"] .dashboard-header {
+    flex-direction: row-reverse;
+}
+
+[dir="rtl"] .stats-grid {
+    direction: rtl;
+}
+
+[dir="rtl"] .stat-card {
+    flex-direction: row-reverse;
+}
+
+[dir="rtl"] .section-header {
+    flex-direction: row-reverse;
+}
+
+[dir="rtl"] .order-item {
+    border-left: none;
+    border-right: 4px solid var(--primary-color);
+}
+
+[dir="rtl"] .order-header {
+    flex-direction: row-reverse;
+}
+
+[dir="rtl"] .order-details {
+    direction: rtl;
+}
+
+[dir="rtl"] .detail-item {
+    flex-direction: row-reverse;
+}
+
+[dir="rtl"] .rewards-total {
+    flex-direction: row-reverse;
+}
+
+[dir="rtl"] .reward-item {
+    flex-direction: row-reverse;
+}
+
+[dir="rtl"] .view-header {
+    flex-direction: row-reverse;
+}
+
+[dir="rtl"] .view-actions {
+    flex-direction: row-reverse;
+}
+
+/* RTL表格 */
+[dir="rtl"] .data-table th,
+[dir="rtl"] .data-table td {
+    text-align: right;
+}
+
+/* RTL表单 */
+[dir="rtl"] .form-group {
+    text-align: right;
+}
+
+[dir="rtl"] .form-label {
+    text-align: right;
+}
+
+/* RTL模态框 */
+[dir="rtl"] .modal-header {
+    flex-direction: row-reverse;
+}
+
+/* RTL按钮组 */
+[dir="rtl"] .btn-group {
+    flex-direction: row-reverse;
+}
+
+/* RTL图标对齐 */
+[dir="rtl"] .icon-text {
+    flex-direction: row-reverse;
+}
+
+[dir="rtl"] .btn-primary,
+[dir="rtl"] .btn-outline {
+    flex-direction: row-reverse;
+}
+
+/* RTL下拉菜单 */
+[dir="rtl"] .dropdown-menu {
+    right: auto;
+    left: 0;
+    text-align: right;
+}
+
+/* RTL时间线 */
+[dir="rtl"] .timeline {
+    padding-right: 0;
+    padding-left: 20px;
+}
+
+[dir="rtl"] .timeline-item::before {
+    right: -8px;
+    left: auto;
+}
+
+[dir="rtl"] .timeline-content {
+    margin-right: 30px;
+    margin-left: 0;
+}
+
+/* RTL进度条 */
+[dir="rtl"] .progress-bar {
+    direction: rtl;
+}
+
+/* RTL工具提示 */
+[dir="rtl"] .tooltip .tooltip-text {
+    left: auto;
+    right: 50%;
+    margin-left: 0;
+    margin-right: -100px;
+    transform: translateX(50%);
+}
+
+/* RTL浮动按钮 */
+[dir="rtl"] .fab {
+    left: var(--spacing-xl);
+    right: auto;
+}
+
+/* RTL语言切换器 */
+[dir="rtl"] .language-switcher {
+    left: var(--spacing-md);
+    right: auto;
+}
+
+/* RTL主题切换器 */
+[dir="rtl"] .theme-toggle {
+    right: var(--spacing-xl);
+    left: auto;
+}
+
+/* RTL滚动条 */
+[dir="rtl"] ::-webkit-scrollbar-track {
+    margin-right: 0;
+    margin-left: 4px;
+}
+
+/* RTL阿拉伯数字 */
+[dir="rtl"] .arabic-digits {
+    font-feature-settings: "ss01";
+}
+
+/* RTL日历 */
+[dir="rtl"] .calendar {
+    direction: rtl;
+}
+
+[dir="rtl"] .calendar-header {
+    flex-direction: row-reverse;
+}
+
+[dir="rtl"] .calendar-weekdays {
+    flex-direction: row-reverse;
+}
+
+[dir="rtl"] .calendar-days {
+    flex-direction: row-reverse;
+    flex-wrap: wrap-reverse;
+}
+
+/* RTL导航面包屑 */
+[dir="rtl"] .breadcrumb {
+    flex-direction: row-reverse;
+}
+
+[dir="rtl"] .breadcrumb-item::after {
+    transform: rotate(180deg);
+    margin: 0 8px 0 0;
+}
+
+/* RTL标签页 */
+[dir="rtl"] .tabs {
+    flex-direction: row-reverse;
+}
+
+[dir="rtl"] .tab {
+    text-align: center;
+}
+
+/* RTL折叠面板 */
+[dir="rtl"] .accordion-header {
+    flex-direction: row-reverse;
+}
+
+[dir="rtl"] .accordion-icon {
+    transform: rotate(180deg);
+    margin-left: 0;
+    margin-right: var(--spacing-sm);
+}
+
+/* RTL步骤指示器 */
+[dir="rtl"] .steps {
+    flex-direction: row-reverse;
+}
+
+[dir="rtl"] .step-number {
+    margin-left: var(--spacing-sm);
+    margin-right: 0;
+}
+
+/* RTL响应式调整 */
+@media (max-width: 768px) {
+    [dir="rtl"] .fab {
+        left: var(--spacing-lg);
+        right: auto;
+    }
+    
+    [dir="rtl"] .theme-toggle {
+        right: var(--spacing-md);
+        left: auto;
+    }
+    
+    [dir="rtl"] .language-switcher {
+        left: var(--spacing-md);
+        right: auto;
+    }
+}
+
+/* RTL打印样式 */
+@media print and (dir="rtl") {
+    @page {
+        margin: 1cm;
+    }
+    
+    body {
+        text-align: right;
+    }
+    
+    h1, h2, h3, h4, h5, h6 {
+        text-align: right;
+    }
+}

@@ -1,0 +1,592 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#1a5d1a">
+    <meta name="description" content="中东地区新能源维修厂一体化链上工作平台">
+    <title>NūrON Garage Pro - 新能源维修链上平台</title>
+    
+    <!-- PWA Manifest -->
+    <link rel="manifest" href="manifest.json">
+    
+    <!-- Stylesheets -->
+    <link rel="stylesheet" href="css/main.css">
+    <link rel="stylesheet" href="css/theme.css">
+    <link rel="stylesheet" href="css/rtl.css">
+    
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+    
+    <!-- Icons -->
+    <link rel="icon" href="images/icons/favicon.ico" type="image/x-icon">
+    <link rel="apple-touch-icon" href="images/icons/icon-192.png">
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Language Switcher -->
+    <div class="language-switcher">
+        <button id="lang-en" class="lang-btn active">EN</button>
+        <button id="lang-ar" class="lang-btn">عربي</button>
+        <button id="lang-zh" class="lang-btn">中文</button>
+    </div>
+
+    <!-- App Container -->
+    <div class="app-container">
+        <!-- Header -->
+        <header class="app-header">
+            <div class="logo-container">
+                <div class="logo-icon">⚡</div>
+                <h1 class="logo-text">NūrON <span class="logo-sub">Garage Pro</span></h1>
+            </div>
+            <div class="user-info">
+                <div class="user-avatar">AH</div>
+                <div class="user-details">
+                    <span class="user-name" data-i18n="welcome">Welcome, Ahmed Hassan</span>
+                    <div class="user-role">
+                        <span class="role-badge" data-i18n="role_owner">维修厂主</span>
+                        <span class="credits-badge">NUR: 1,250</span>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <!-- Navigation -->
+        <nav class="main-nav">
+            <button class="nav-btn active" data-view="dashboard">
+                <span class="nav-icon"><i class="fas fa-chart-bar"></i></span>
+                <span class="nav-text" data-i18n="nav_dashboard">仪表板</span>
+            </button>
+            <button class="nav-btn" data-view="workOrders">
+                <span class="nav-icon"><i class="fas fa-wrench"></i></span>
+                <span class="nav-text" data-i18n="nav_workorders">工单管理</span>
+                <span class="badge">5</span>
+            </button>
+            <button class="nav-btn" data-view="supplyChain">
+                <span class="nav-icon"><i class="fas fa-truck-loading"></i></span>
+                <span class="nav-text" data-i18n="nav_supplychain">供应链</span>
+            </button>
+            <button class="nav-btn" data-view="leasing">
+                <span class="nav-icon"><i class="fas fa-handshake"></i></span>
+                <span class="nav-text" data-i18n="nav_leasing">伊斯兰租赁</span>
+            </button>
+            <button class="nav-btn" data-view="payments">
+                <span class="nav-icon"><i class="fas fa-money-check-alt"></i></span>
+                <span class="nav-text" data-i18n="nav_payments">无感支付</span>
+            </button>
+            <button class="nav-btn" data-view="nodes">
+                <span class="nav-icon"><i class="fas fa-network-wired"></i></span>
+                <span class="nav-text" data-i18n="nav_nodes">酋长节点</span>
+            </button>
+        </nav>
+
+        <!-- Main Content -->
+        <main class="main-content" id="mainContent">
+            <!-- Dashboard View (Default) -->
+            <section id="dashboardView" class="view active">
+                <div class="dashboard-header">
+                    <h2 data-i18n="dashboard_title">链上维修仪表板</h2>
+                    <!-- 已移除创建工单按钮 -->
+                </div>
+
+                <!-- Stats Cards -->
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-icon"><i class="fas fa-chart-line"></i></div>
+                        <div class="stat-info">
+                            <h3 data-i18n="stat_revenue">今日收入</h3>
+                            <p class="stat-value">8,450 <span class="currency">AED</span></p>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon"><i class="fas fa-wrench"></i></div>
+                        <div class="stat-info">
+                            <h3 data-i18n="stat_active_orders">进行中工单</h3>
+                            <p class="stat-value">5</p>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon"><i class="fas fa-coins"></i></div>
+                        <div class="stat-info">
+                            <h3 data-i18n="stat_nur_rewards">NUR奖励</h3>
+                            <p class="stat-value">1,250</p>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon"><i class="fas fa-tools"></i></div>
+                        <div class="stat-info">
+                            <h3 data-i18n="stat_equipment">设备使用率</h3>
+                            <p class="stat-value">85%</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Recent Work Orders -->
+                <div class="section-card">
+                    <div class="section-header">
+                        <h3 data-i18n="recent_orders">最近工单</h3>
+                        <a href="#" data-i18n="view_all">查看全部</a>
+                    </div>
+                    <div class="orders-list" id="recentOrdersList">
+                        <!-- Filled by JavaScript -->
+                    </div>
+                </div>
+
+                <!-- NUR Rewards -->
+                <div class="section-card">
+                    <div class="section-header">
+                        <h3 data-i18n="nur_rewards">NUR奖励追踪</h3>
+                    </div>
+                    <div class="rewards-info">
+                        <div class="rewards-total">
+                            <span data-i18n="total_earned">累计获得:</span>
+                            <strong>2,540 NUR</strong>
+                        </div>
+                        <div class="rewards-breakdown">
+                            <div class="reward-item">
+                                <span data-i18n="reward_completed_orders">完成工单:</span>
+                                <span>+850 NUR</span>
+                            </div>
+                            <div class="reward-item">
+                                <span data-i18n="reward_equipment_service">设备服务:</span>
+                                <span>+1,200 NUR</span>
+                            </div>
+                            <div class="reward-item">
+                                <span data-i18n="reward_parts_validation">备件验真:</span>
+                                <span>+490 NUR</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Work Orders View -->
+            <section id="workOrdersView" class="view">
+                <div class="view-header">
+                    <h2 data-i18n="workorders_title">链上工单管理</h2>
+                    <div class="view-actions">
+                        <button class="btn-outline" id="scanVinBtn">
+                            <i class="fas fa-camera"></i>
+                            <span data-i18n="btn_scan_vin">扫描VIN码</span>
+                        </button>
+                        <button class="btn-primary" id="newWorkOrderBtn" onclick="if(window.nurApp) window.nurApp.showNewOrderModal();">
+                            <i class="fas fa-plus"></i>
+                            <span data-i18n="btn_new_order">新建工单</span>
+                        </button>
+                    </div>
+                </div>
+                <!-- Will be populated by JavaScript -->
+            </section>
+
+            <!-- Supply Chain View -->
+            <section id="supplyChainView" class="view">
+                <div class="view-header">
+                    <h2 data-i18n="supply_chain">智能供应链</h2>
+                </div>
+                <!-- Will be populated by JavaScript -->
+            </section>
+
+            <!-- Islamic Leasing View -->
+            <section id="leasingView" class="view">
+                <div class="view-header">
+                    <h2 data-i18n="islamic_leasing">伊斯兰租赁</h2>
+                </div>
+                <!-- Will be populated by JavaScript -->
+            </section>
+
+            <!-- Payments View -->
+            <section id="paymentsView" class="view">
+                <div class="view-header">
+                    <h2 data-i18n="payments">无感支付</h2>
+                </div>
+                <!-- Will be populated by JavaScript -->
+            </section>
+
+            <!-- Chief Nodes View -->
+            <section id="nodesView" class="view">
+                <div class="view-header">
+                    <h2 data-i18n="chief_nodes">酋长节点</h2>
+                </div>
+                <!-- Will be populated by JavaScript -->
+            </section>
+        </main>
+
+        <!-- Floating Action Button -->
+        <button class="fab" id="mainFab">
+            <i class="fas fa-plus"></i>
+        </button>
+
+        <!-- PWA Install Prompt -->
+        <div class="pwa-install-prompt" id="installPrompt">
+            <div class="prompt-content">
+                <p data-i18n="install_prompt">安装NūrON Garage Pro到主屏幕，获得最佳体验</p>
+                <div class="prompt-actions">
+                    <button class="btn-outline" id="cancelInstall" data-i18n="btn_later">稍后</button>
+                    <button class="btn-primary" id="installApp" data-i18n="btn_install">安装</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- JavaScript Files -->
+    <script src="js/mockData.js"></script>
+    <script src="js/language.js"></script>
+    <script src="js/nurRewards.js"></script>
+    <script src="js/fix.js"></script>
+    
+    <script src="js/app.js"></script>
+    
+    <!-- 修复脚本 - 已移除dashboard按钮相关修复 -->
+    <script>
+        // ==================== 综合修复脚本 ====================
+        console.log('🔧 综合修复脚本启动');
+        
+        // 1. 修复模态框按钮点击问题
+        document.addEventListener('click', function(e) {
+            const target = e.target;
+            
+            // 1.1 修复"Create Work Order"按钮
+            if (target.closest('button') && 
+                target.closest('button').textContent.includes('Create Work Order')) {
+                
+                e.preventDefault();
+                e.stopPropagation();
+                console.log('🚀 创建工单按钮被点击');
+                
+                // 查找模态框
+                const modal = document.querySelector('.modal.active');
+                if (!modal) {
+                    console.log('未找到模态框');
+                    return;
+                }
+                
+                // 关键修复：模态框刚显示时，不要立即检查备件选择
+                // 因为此时用户还没有机会选择
+                setTimeout(() => {
+                    // 正确检查是否选择了备件
+                    const selectElements = modal.querySelectorAll('.part-select');
+                    let hasSelectedParts = false;
+                    
+                    // 检查每个select的value
+                    selectElements.forEach(select => {
+                        if (select.value && select.value.trim() !== '' && select.value !== '-- Select Part --') {
+                            hasSelectedParts = true;
+                            console.log('选择了备件:', select.value);
+                        }
+                    });
+                    
+                    if (!hasSelectedParts) {
+                        // 显示错误消息（只有用户点击了创建按钮但没有选择时）
+                        const lang = document.documentElement.lang || 'en';
+                        const msg = lang === 'zh' ? '请至少选择一个备件' :
+                                    lang === 'ar' ? 'يرجى اختيار قطعة غيار واحدة على الأقل' :
+                                    'Please select at least one part';
+                        
+                        // 高亮选择框
+                        selectElements.forEach(select => {
+                            select.style.border = '2px solid red';
+                            select.style.boxShadow = '0 0 5px red';
+                            
+                            setTimeout(() => {
+                                select.style.border = '';
+                                select.style.boxShadow = '';
+                            }, 2000);
+                        });
+                        
+                        return;
+                    }
+                    
+                    // 显示成功消息
+                    const orderId = 'WO-' + Math.floor(Math.random() * 1000000);
+                    const msg = `✅ Work order created!\nOrder ID: ${orderId}\nReward: +10 NUR`;
+                    
+                    // 创建通知
+                    const notification = document.createElement('div');
+                    notification.innerHTML = `
+                        <div style="
+                            background: linear-gradient(135deg, #27ae60, #229954);
+                            color: white;
+                            padding: 16px 20px;
+                            border-radius: 10px;
+                            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+                            display: flex;
+                            align-items: center;
+                            gap: 12px;
+                            font-weight: bold;
+                            border-left: 4px solid #d4af37;
+                        ">
+                            <i class="fas fa-check-circle" style="font-size: 1.3rem;"></i>
+                            <div>${msg.split('\n').join('<br>')}</div>
+                            <button onclick="this.parentNode.parentNode.remove()" style="
+                                background: none;
+                                border: none;
+                                color: white;
+                                font-size: 1.5rem;
+                                cursor: pointer;
+                                margin-left: auto;
+                                padding: 0 8px;
+                            ">×</button>
+                        </div>
+                    `;
+                    
+                    notification.style.cssText = `
+                        position: fixed;
+                        top: 20px;
+                        right: 20px;
+                        z-index: 10001;
+                        animation: slideInRight 0.3s ease;
+                        max-width: 400px;
+                    `;
+                    
+                    document.body.appendChild(notification);
+                    
+                    // 更新NUR显示
+                    updateNURDisplay();
+                    
+                    // 关闭模态框
+                    modal.style.animation = 'fadeOut 0.3s ease';
+                    setTimeout(() => {
+                        if (modal.parentNode) {
+                            modal.remove();
+                        }
+                    }, 300);
+                    
+                    // 自动移除通知
+                    setTimeout(() => {
+                        if (notification.parentNode) {
+                            notification.style.animation = 'slideOutRight 0.3s ease';
+                            setTimeout(() => {
+                                if (notification.parentNode) {
+                                    notification.remove();
+                                }
+                            }, 300);
+                        }
+                    }, 4000);
+                }, 100); // 延迟100ms检查
+                
+                return false;
+            }
+            
+            // 1.2 修复"Cancel"按钮
+            if (target.closest('button') && 
+                target.closest('button').textContent.includes('Cancel')) {
+                
+                e.preventDefault();
+                e.stopPropagation();
+                
+                const modal = document.querySelector('.modal.active');
+                if (modal) {
+                    modal.style.animation = 'fadeOut 0.3s ease';
+                    setTimeout(() => {
+                        if (modal.parentNode) {
+                            modal.remove();
+                        }
+                    }, 300);
+                }
+            }
+            
+            // 1.3 修复关闭按钮（X）
+            if (target.closest('.modal-close')) {
+                e.preventDefault();
+                e.stopPropagation();
+                
+                const modal = target.closest('.modal');
+                if (modal) {
+                    modal.style.animation = 'fadeOut 0.3s ease';
+                    setTimeout(() => {
+                        if (modal.parentNode) {
+                            modal.remove();
+                        }
+                    }, 300);
+                }
+            }
+            
+            // 1.4 修复点击背景关闭
+            if (target.classList.contains('modal')) {
+                target.style.animation = 'fadeOut 0.3s ease';
+                setTimeout(() => {
+                    if (target.parentNode) {
+                        target.remove();
+                    }
+                }, 300);
+            }
+        }, true); // 使用捕获阶段
+        
+        // 2. 修复模态框按钮加号问题
+        function fixModalButtonText() {
+            document.querySelectorAll('.modal button').forEach(button => {
+                const buttonText = button.textContent || button.innerText;
+                if (buttonText.includes('Create Work Order')) {
+                    // 检查是否已经有加号图标
+                    const hasIcon = button.querySelector('i.fas.fa-plus');
+                    if (hasIcon) {
+                        // 移除文本中的额外加号
+                        const spans = button.querySelectorAll('span');
+                        spans.forEach(span => {
+                            if (span.textContent && span.textContent.includes('+')) {
+                                span.textContent = span.textContent.replace('+', '').trim();
+                            }
+                        });
+                        
+                        // 检查按钮文本节点
+                        const textNodes = Array.from(button.childNodes);
+                        textNodes.forEach(node => {
+                            if (node.nodeType === 3 && node.textContent.includes('+')) {
+                                node.textContent = node.textContent.replace('+', '').trim();
+                            }
+                        });
+                    }
+                }
+            });
+        }
+        
+        // 3. 更新NUR显示的函数
+        function updateNURDisplay() {
+            // 查找所有可能显示NUR的元素
+            const selectors = [
+                '.credits-badge',
+                '.nur-stat-value',
+                '[class*="nur"]',
+                '[class*="NUR"]',
+                '.nur-balance',
+                '#nurBalance'
+            ];
+            
+            let found = false;
+            
+            selectors.forEach(selector => {
+                try {
+                    const elements = document.querySelectorAll(selector);
+                    elements.forEach(el => {
+                        const text = el.textContent || el.innerText;
+                        
+                        // 查找数字
+                        const matches = text.match(/(\d{1,3}(,\d{3})*)/);
+                        if (matches) {
+                            found = true;
+                            const current = parseInt(matches[0].replace(/,/g, ''));
+                            const newAmount = current + 10;
+                            el.textContent = el.textContent.replace(/(\d{1,3}(,\d{3})*)/, newAmount.toLocaleString());
+                        }
+                    });
+                } catch (e) {
+                    // 忽略选择器错误
+                }
+            });
+        }
+        
+        // 4. 初始化修复
+        function initFixes() {
+            console.log('🔧 初始化所有修复');
+            
+            // 监听DOM变化，修复模态框按钮文本
+            const observer = new MutationObserver((mutations) => {
+                mutations.forEach((mutation) => {
+                    if (mutation.addedNodes.length) {
+                        mutation.addedNodes.forEach((node) => {
+                            if (node.nodeType === 1 && node.classList && node.classList.contains('modal')) {
+                                // 延迟修复，确保模态框完全加载
+                                setTimeout(fixModalButtonText, 50);
+                                setTimeout(fixModalButtonText, 200);
+                            }
+                        });
+                    }
+                });
+            });
+            
+            observer.observe(document.body, {
+                childList: true,
+                subtree: true
+            });
+            
+            // 立即执行一次修复
+            fixModalButtonText();
+        }
+        
+        // 5. 添加必要的CSS动画
+        if (!document.querySelector('#modal-fix-styles')) {
+            const style = document.createElement('style');
+            style.id = 'modal-fix-styles';
+            style.textContent = `
+                @keyframes slideInRight {
+                    from { transform: translateX(100%); opacity: 0; }
+                    to { transform: translateX(0); opacity: 1; }
+                }
+                
+                @keyframes slideOutRight {
+                    from { transform: translateX(0); opacity: 1; }
+                    to { transform: translateX(100%); opacity: 0; }
+                }
+                
+                @keyframes fadeOut {
+                    from { opacity: 1; }
+                    to { opacity: 0; }
+                }
+                
+                @keyframes fadeIn {
+                    from { opacity: 0; }
+                    to { opacity: 1; }
+                }
+            `;
+            document.head.appendChild(style);
+        }
+        
+        // 6. 页面加载完成后启动修复
+        if (document.readyState === 'loading') {
+            document.addEventListener('DOMContentLoaded', function() {
+                setTimeout(initFixes, 100);
+                setTimeout(initFixes, 500);
+                setTimeout(initFixes, 1000);
+            });
+        } else {
+            setTimeout(initFixes, 100);
+            setTimeout(initFixes, 500);
+            setTimeout(initFixes, 1000);
+        }
+        
+        console.log('✅ 综合修复脚本已加载');
+    </script>
+    
+    <!-- Service Worker Registration -->
+    <script>
+        // 确保所有脚本加载完成后初始化
+        document.addEventListener('DOMContentLoaded', function() {
+            console.log('DOM加载完成，开始初始化应用...');
+            
+            // 首先初始化语言系统
+            if (typeof initLanguage === 'function') {
+                initLanguage();
+                console.log('语言系统初始化完成');
+            }
+        });
+        
+        // Service Worker Registration
+        if ('serviceWorker' in navigator) {
+            window.addEventListener('load', function() {
+                navigator.serviceWorker.register('service-worker.js')
+                    .then(reg => console.log('Service Worker registered'))
+                    .catch(err => console.log('Service Worker registration failed:', err));
+            });
+        }
+        
+        // Check if app is running in standalone mode
+        if (window.matchMedia('(display-mode: standalone)').matches) {
+            document.body.classList.add('standalone');
+        }
+        
+        // 全局错误处理
+        window.addEventListener('error', function(event) {
+            console.error('全局错误:', event.error);
+        });
+        
+        // 未处理的Promise错误
+        window.addEventListener('unhandledrejection', function(event) {
+            console.error('未处理的Promise错误:', event.reason);
+        });
+    </script>
+</body>
+</html>
